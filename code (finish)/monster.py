@@ -12,6 +12,7 @@ class Monster:
 		self.health = self.base_stats['max_health'] * self.level
 		self.energy = self.base_stats['max_energy'] * self.level
 		self.initiative = 0
+		self.is_dead = False
 		self.abilities = MONSTER_DATA[name]['abilities']
 		self.defending = False
 
@@ -69,5 +70,5 @@ class Monster:
 
 	def update(self, dt):
 		self.stat_limiter()
-		if not self.paused:
+		if not self.paused and not self.is_dead:
 			self.initiative += self.get_stat('speed') * dt

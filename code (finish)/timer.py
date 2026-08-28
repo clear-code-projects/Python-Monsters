@@ -1,4 +1,5 @@
 from pygame.time import get_ticks
+import sprites
 
 class Timer:
 	def __init__(self, duration, repeat = False, autostart = False, func = None):

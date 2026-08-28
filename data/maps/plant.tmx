@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.10.1" orientation="orthogonal" renderorder="right-down" width="24" height="34" tilewidth="64" tileheight="64" infinite="0" nextlayerid="14" nextobjectid="1034">
+<map version="1.10" tiledversion="1.10.2" orientation="orthogonal" renderorder="right-down" width="24" height="34" tilewidth="64" tileheight="64" infinite="0" nextlayerid="14" nextobjectid="1035">
  <tileset firstgid="1" source="../tilesets/world.tsx"/>
  <tileset firstgid="211" source="../tilesets/objects.tsx"/>
  <tileset firstgid="242" source="../tilesets/Grass.tsx"/>
@@ -43,7 +43,7 @@
 </data>
  </layer>
  <objectgroup id="3" name="Entities">
-  <object id="854" name="Player" x="700" y="1843.67">
+  <object id="854" name="Player" x="703.03" y="1852.76">
    <properties>
     <property name="direction" value="up"/>
     <property name="pos" value="entrance"/>
@@ -90,7 +90,7 @@
    </properties>
    <point/>
   </object>
-  <object id="910" name="Character" x="88.0097" y="837.598">
+  <object id="910" name="Character" x="109.01" y="807.598">
    <properties>
     <property name="change_direction" type="bool" value="true"/>
     <property name="character_id" value="p4"/>
@@ -239,7 +239,6 @@
   <object id="1004" x="126.213" y="383.313" width="122.707" height="73.6241"/>
   <object id="1005" x="61.9377" y="458.105" width="118.032" height="54.9259"/>
   <object id="1006" x="7.01182" y="522.38" width="116.864" height="122.707"/>
-  <object id="1007" x="12.855" y="660.279" width="42.0709" height="538.741"/>
   <object id="1008" x="68.9495" y="1079.82" width="42.0709" height="257.1"/>
   <object id="1009" x="120.369" y="1262.13" width="75.9613" height="199.837"/>
   <object id="1010" x="215.029" y="1378.99" width="399.673" height="101.671"/>
@@ -261,10 +260,11 @@
   <object id="1026" x="1158.12" y="1145.26" width="65.4436" height="148.417"/>
   <object id="1027" x="1072.81" y="1272.64" width="64.275" height="56.0945"/>
   <object id="1028" x="886.995" y="1319.39" width="196.331" height="24.5414"/>
-  <object id="1029" x="830.9" y="1349.77" width="53.7573" height="61.9377"/>
-  <object id="1030" x="746.758" y="1422.23" width="84.1418" height="49.0827"/>
-  <object id="1031" x="639.244" y="1478.32" width="126.213" height="59.6004"/>
-  <object id="1032" x="587.824" y="1550.78" width="114.526" height="51.42"/>
+  <object id="1029" x="830.9" y="1349.77" width="54.7573" height="51.9377"/>
+  <object id="1030" x="746.758" y="1422.23" width="77.1418" height="45.0827"/>
+  <object id="1031" x="639.244" y="1478.32" width="120.213" height="55.6004"/>
+  <object id="1032" x="587.824" y="1550.78" width="109.526" height="40.42"/>
+  <object id="1034" x="-6.06061" y="649.03" width="53.697" height="444.909"/>
  </objectgroup>
  <objectgroup id="5" name="Transition">
   <object id="1033" x="647.875" y="1952.42" width="114.917" height="3.83333">

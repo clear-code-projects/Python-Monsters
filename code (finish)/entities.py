@@ -86,6 +86,7 @@ class Character(Entity):
 		if check_connections(self.radius, self, self.player) and self.has_los() and not self.has_moved and not self.has_noticed:
 			self.player.block()
 			self.player.change_facing_direction(self.rect.center)
+			# move toward the character
 			self.timers['notice'].activate()
 			self.can_rotate = False
 			self.has_noticed = True

@@ -16,6 +16,7 @@ class Battle:
 		self.fonts = fonts
 		self.monster_data = {'player': player_monsters, 'opponent': opponent_monsters}
 		self.battle_over = False
+		self.paused = False
 		self.end_battle = end_battle
 		self.character = character
 		self.sounds = sounds
@@ -55,7 +56,10 @@ class Battle:
 				del self.monster_data['opponent'][i]
 
 	def create_monster(self, monster, index, pos_index, entity):
-		monster.paused = False
+		# Newly added monsters take the current state
+		monster.paused = self.paused
+		monster.is_dead = False
+		
 		frames = self.monster_frames['monsters'][monster.name]
 		outline_frames = self.monster_frames['outlines'][monster.name]
 		if entity == 'player':
@@ -94,6 +98,8 @@ class Battle:
 			if keys[pygame.K_SPACE]:
 				
 				if self.selection_mode == 'switch':
+					# available monsters that can enter battle at that moment.
+					# excluding the currently active ones and those already dead
 					index, new_monster = list(self.available_monsters.items())[self.indexes['switch']]
 					self.current_monster.kill()
 					self.create_monster(new_monster, index, self.current_monster.pos_index, 'player')
@@ -109,10 +115,17 @@ class Battle:
 						self.current_monster.activate_attack(monster_sprite, self.selected_attack)
 						self.selected_attack, self.current_monster, self.selection_mode = None, None, None
 					else:
+						## Catching a monster
 						if monster_sprite.monster.health < monster_sprite.monster.get_stat('max_health') * 0.9:
+						# if monster_sprite.monster.health <= monster_sprite.monster.get_stat('max_health'):
 							self.monster_data['player'][len(self.monster_data['player'])] = monster_sprite.monster
 							monster_sprite.delayed_kill(None)
 							self.update_all_monsters('resume')
+
+							# Prevent the captured monster's initiative from filling up
+							# I added this to prevent it.
+							monster_sprite.monster.is_dead = True
+
 						else:
 							TimedSprite(monster_sprite.rect.center, self.monster_frames['ui']['cross'], self.battle_sprites, 1000)
 
@@ -137,6 +150,7 @@ class Battle:
 					if self.indexes['general'] == 3:
 						self.selection_mode = 'target'
 						self.selection_side = 'opponent'
+				# reset to self.indexes
 				self.indexes = {k: 0 for k in self.indexes}
 
 			if keys[pygame.K_ESCAPE]:
@@ -150,6 +164,9 @@ class Battle:
 
 	# battle system
 	def check_active(self):
+		## If paused don't check the monsters for initiative.
+		if self.paused:
+			return
 		for monster_sprite in self.player_sprites.sprites() + self.opponent_sprites.sprites():
 			if monster_sprite.monster.initiative >= 100:
 				monster_sprite.monster.defending = False
@@ -161,10 +178,18 @@ class Battle:
 					self.selection_mode = 'general'
 				else:
 					self.timers['opponent delay'].activate()
+			
+				## If the monster's initiative is filled at the same time.
+				break
+
 
 	def update_all_monsters(self, option):
+		state : bool = True if option == 'pause' else False
 		for monster_sprite in self.player_sprites.sprites() + self.opponent_sprites.sprites():
-			monster_sprite.monster.paused = True if option == 'pause' else False
+			monster_sprite.monster.paused = state
+		
+		self.paused = state
+
 
 	def apply_attack(self, target_sprite, attack, amount):
 		AttackSprite(target_sprite.rect.center, self.monster_frames['attacks'][ATTACK_DATA[attack]['animation']], self.battle_sprites)
@@ -199,8 +224,11 @@ class Battle:
 		self.update_all_monsters('resume')
 
 	def check_death(self):
+		# Checks all monsters when a monster is hit.
 		for monster_sprite in self.opponent_sprites.sprites() + self.player_sprites.sprites():
 			if monster_sprite.monster.health <= 0:
+				monster_sprite.monster.is_dead = True
+				# If the player's monster dies, it is replaced with a new one.
 				if self.player_sprites in monster_sprite.groups(): # player
 					active_monsters = [(monster_sprite.index, monster_sprite.monster) for monster_sprite in self.player_sprites.sprites()]
 					available_monsters = [(index, monster) for index, monster in self.monster_data['player'].items() if monster.health > 0 and (index, monster) not in active_monsters]
@@ -342,6 +370,8 @@ class Battle:
 		self.input()
 		self.update_timers()
 		self.battle_sprites.update(dt)
+
+		## Tracks the next monster whose initiative is filled.
 		self.check_active()
 
 		# drawing

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.10.1" orientation="orthogonal" renderorder="right-down" width="9" height="12" tilewidth="64" tileheight="64" infinite="0" nextlayerid="11" nextobjectid="20">
+<map version="1.10" tiledversion="1.10.2" orientation="orthogonal" renderorder="right-down" width="9" height="12" tilewidth="64" tileheight="64" infinite="0" nextlayerid="11" nextobjectid="20">
  <tileset firstgid="1" source="../tilesets/world.tsx"/>
  <tileset firstgid="211" source="../tilesets/objects.tsx"/>
  <tileset firstgid="242" source="../tilesets/indoor.tsx"/>
@@ -43,10 +43,12 @@
    </properties>
    <point/>
   </object>
-  <object id="12" name="Character" x="286.934" y="374.101">
+  <object id="12" name="Character" x="286.934" y="431.434">
    <properties>
     <property name="character_id" value="Nurse"/>
+    <property name="direction" value="down"/>
     <property name="graphic" value="purple_girl"/>
+    <property name="radius" type="int" value="0"/>
    </properties>
    <point/>
   </object>
@@ -54,13 +56,12 @@
  <objectgroup id="6" name="Coast"/>
  <objectgroup id="7" name="Water"/>
  <objectgroup id="8" name="Monsters"/>
- <objectgroup id="9" name="Collisions">
-  <object id="13" x="54.0322" y="141.886" width="395.136" height="302.333"/>
+ <objectgroup id="9" name="Collisions" visible="0">
+  <object id="13" x="54.0322" y="141.886" width="467.136" height="303.666"/>
   <object id="14" x="-5.77444" y="712.73" width="154.26" height="64.3437"/>
   <object id="15" x="239.227" y="710.668" width="351.003" height="69.7057"/>
-  <object id="16" x="524.236" y="3.29968" width="145.598" height="709.843"/>
-  <object id="17" x="451.231" y="123.325" width="75.8926" height="102.29"/>
-  <object id="18" x="-41.246" y="10.724" width="92.391" height="687.57"/>
+  <object id="16" x="524.236" y="3.29968" width="90.9313" height="709.843"/>
+  <object id="18" x="-41.246" y="10.724" width="92.391" height="704.903"/>
  </objectgroup>
  <objectgroup id="3" name="Objects"/>
  <objectgroup id="5" name="Transition">
