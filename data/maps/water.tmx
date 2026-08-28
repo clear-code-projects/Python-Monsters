@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.10.1" orientation="orthogonal" renderorder="right-down" width="24" height="34" tilewidth="64" tileheight="64" infinite="0" nextlayerid="14" nextobjectid="878">
+<map version="1.10" tiledversion="1.10.2" orientation="orthogonal" renderorder="right-down" width="24" height="34" tilewidth="64" tileheight="64" infinite="0" nextlayerid="14" nextobjectid="878">
  <tileset firstgid="1" source="../tilesets/world.tsx"/>
  <tileset firstgid="211" source="../tilesets/objects.tsx"/>
  <tileset firstgid="242" source="../tilesets/Grass.tsx"/>
@@ -153,12 +153,12 @@
  </layer>
  <objectgroup id="2" name="Objects" locked="1"/>
  <objectgroup id="12" name="Collisions" locked="1">
-  <object id="861" x="848" y="1800" width="54.6667" height="124.667"/>
+  <object id="861" x="848" y="1853.33" width="41.3334" height="71.3337"/>
   <object id="862" x="623.333" y="1796.67" width="74.6667" height="125.333"/>
   <object id="863" x="420.667" y="1729.33" width="220.667" height="108.667"/>
-  <object id="864" x="911.333" y="1794.67" width="230.667" height="47.3333"/>
+  <object id="864" x="846" y="1820" width="296" height="31.3333"/>
   <object id="865" x="1079.33" y="1694" width="88.6667" height="122"/>
-  <object id="866" x="848" y="1667.33" width="296" height="64"/>
+  <object id="866" x="848" y="1647.33" width="296" height="61.3333"/>
   <object id="867" x="380" y="1633.33" width="64.6667" height="81.3333"/>
   <object id="868" x="453.333" y="1596.67" width="178" height="56"/>
   <object id="869" x="440.667" y="1352" width="251.333" height="238"/>

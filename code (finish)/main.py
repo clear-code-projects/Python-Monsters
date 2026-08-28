@@ -1,3 +1,21 @@
+'''
+When all monsters evolve, only the most recent one is shown in the evolution screen at a time.
+To display them one by one, a Timer could be used.
+
+When entering the hospital, the raycast below the character moves. When entering 'Hospital2', all of their raycasts move. Entering the house causes no change.
+When leaving the hospital, the player rect.center value changes. The player rect.center value changes according to our location on the map.
+Setting the transition position inside the hospital to 'house' fixes this problem. A possible fix is to start the hospital from the entities section when exiting the hospital.
+
+When we catch a monster during battle and place it into the battle, the game crashes.
+I have not encountered this issue yet.
+
+During battle, if the Space key is pressed repeatedly, it attacks an enemy that does not exist.
+This happened when monster levels were 900 or higher.
+
+While the game is booting we can walk with the arrow keys through invisible walls.
+'''
+
+
 from settings import *
 from game_data import *
 from pytmx.util_pygame import load_pygame
@@ -22,6 +40,7 @@ class Game:
 		pygame.init()
 		self.display_surface = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
 		pygame.display.set_caption('Monster Hunter')
+
 		self.clock = pygame.time.Clock()
 		self.encounter_timer = Timer(2000, func = self.monster_encounter)
 
@@ -60,8 +79,10 @@ class Game:
 		self.tint_speed = 600
 
 		self.import_assets()
+		self.apply_settings()
 		self.setup(self.tmx_maps['world'], 'house')
 		self.audio['overworld'].play(-1)
+
 
 		# overlays 
 		self.dialog_tree = None
@@ -99,7 +120,14 @@ class Game:
 	
 		self.audio = audio_importer('..', 'audio')
 
-	def setup(self, tmx_map, player_start_pos):
+
+	def apply_settings(self):
+		# sounds
+		for au in self.audio.values():
+			au.set_volume(VOLUME)
+
+
+	def setup(self, tmx_map : TiledMap, player_start_pos):
 		# clear the map
 		for group in (self.all_sprites, self.collision_sprites, self.transition_sprites, self.character_sprites):
 			group.empty()
@@ -140,7 +168,8 @@ class Game:
 		for obj in tmx_map.get_layer_by_name('Monsters'):
 			MonsterPatchSprite((obj.x, obj.y), obj.image, (self.all_sprites, self.monster_sprites), obj.properties['biome'], obj.properties['monsters'], obj.properties['level'])
 
-		# entities 
+		# entities
+			# Player and NPC initialization
 		for obj in tmx_map.get_layer_by_name('Entities'):
 			if obj.name == 'Player':
 				if obj.properties['pos'] == player_start_pos:
@@ -168,7 +197,7 @@ class Game:
 	def input(self):
 		if not self.dialog_tree and not self.battle:
 			keys = pygame.key.get_just_pressed()
-			if keys[pygame.K_SPACE]:
+			if keys[pygame.K_SPACE] and not self.player.blocked:
 				for character in self.character_sprites:
 					if check_connections(100, self.player, character):
 						self.player.block()
@@ -176,7 +205,7 @@ class Game:
 						self.create_dialog(character)
 						character.can_rotate = False
 
-			if keys[pygame.K_RETURN]:
+			if keys[pygame.K_RETURN] and not self.evolution:
 				self.index_open = not self.index_open
 				self.player.blocked = not self.player.blocked
 
@@ -186,12 +215,16 @@ class Game:
 
 	def end_dialog(self, character):
 		self.dialog_tree = None
+		### Determine what happens at the end of character dialogue
+			### Nurse restores the monsters' health
 		if character.nurse:
 			for monster in self.player_monsters.values():
 				monster.health = monster.get_stat('max_health')
 				monster.energy = monster.get_stat('max_energy')
 
 			self.player.unblock()
+		
+			### Start a battle with an undefeated character
 		elif not character.character_data['defeated']:
 			self.audio['overworld'].stop()
 			self.audio['battle'].play(-1)
@@ -205,6 +238,7 @@ class Game:
 				character = character, 
 				sounds = self.audio)
 			self.tint_mode = 'tint'
+			### Other characters open the path and check evolution.
 		else:
 			self.player.unblock()
 			self.check_evolution()
@@ -251,19 +285,26 @@ class Game:
 	def check_evolution(self):
 		for index, monster in self.player_monsters.items():
 			if monster.evolution:
-				if monster.level == monster.evolution[1]:
-					self.audio['evolution'].play()
+				if monster.level >= monster.evolution[1]:
+					self.audio['overworld'].stop()
+					if self.audio['evolution'].get_num_channels() == 0:
+						self.audio['evolution'].play()
 					self.player.block()
 					self.evolution = Evolution(self.monster_frames['monsters'], monster.name, monster.evolution[0], self.fonts['bold'], self.end_evolution, self.start_animation_frames)
 					self.player_monsters[index] = Monster(monster.evolution[0], monster.level)
+		
+		
 		if not self.evolution:
-			self.audio['overworld'].play(-1)
+			### Returns the number of currently active playback channels for the Sound object that has 'overworld'.
+			if self.audio['overworld'].get_num_channels() == 0:
+				self.audio['overworld'].play(-1)
 
 	def end_evolution(self):
 		self.evolution = None
 		self.player.unblock()
 		self.audio['evolution'].stop()
-		self.audio['overworld'].play(-1)
+		if self.audio['overworld'].get_num_channels() == 0:
+			self.audio['overworld'].play(-1)
 
 	# monster encounters 
 	def check_monster(self):
@@ -281,6 +322,7 @@ class Game:
 			self.transition_target = Battle(
 				player_monsters = self.player_monsters, 
 				opponent_monsters = {index:Monster(monster, sprites[0].level + randint(-3,3)) for index, monster in enumerate(sprites[0].monsters)}, 
+				# opponent_monsters = {index:Monster(monster, sprites[0].level) for index, monster in enumerate(sprites[0].monsters)}, 
 				monster_frames = self.monster_frames, 
 				bg_surf = self.bg_frames[sprites[0].biome], 
 				fonts = self.fonts, 
